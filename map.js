@@ -26,10 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const initialCampus = CAMPUSES[0];
   const map = L.map("map").setView([initialCampus.lat, initialCampus.lng], initialCampus.zoom);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
     maxZoom: 19
   }).addTo(map);
+
 
   const markersLayer = L.layerGroup().addTo(map);
 
