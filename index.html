@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Track — Campus Issue Mapping & Triage</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <script src="js/config.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body class="dark-theme">
+  <header class="topbar">
+    <a href="index.html" class="brand">Civic<span>Track</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Overview</a>
+      <a href="map.html">Live Map</a>
+      <a href="admin.html">Admin Triage</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Report, Map, and Track Campus Issues Faster</h1>
+      <p>
+        Pin infrastructure, power, water, sanitation, or safety issues on a live
+        multi-campus map with automatic categorization and real-time status updates.
+      </p>
+      <div class="hero-actions">
+        <a href="map.html" class="btn btn-primary">Open Campus Map</a>
+        <a href="admin.html" class="btn btn-secondary">Go to Triage Queue</a>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Live issue statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total Reported</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Reported (New)</span>
+        <strong class="stat-value status-red" id="stat-reported">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">In Progress</span>
+        <strong class="stat-value status-amber" id="stat-progress">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Resolved</span>
+        <strong class="stat-value status-green" id="stat-resolved">0</strong>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

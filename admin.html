@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Track — Admin Triage Dashboard</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="js/config.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="dark-theme">
+  <header class="topbar">
+    <a href="index.html" class="brand">Civic<span>Track</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="map.html">Live Map</a>
+      <a href="admin.html" class="active">Admin Triage</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div>
+        <h1>Department Triage Queue</h1>
+        <p>Client-only triage queue stored in browser localStorage.</p>
+      </div>
+      <div class="data-actions">
+        <button type="button" id="export-json-btn" class="btn btn-secondary">Export JSON</button>
+        <label class="btn btn-secondary file-btn">
+          Import JSON
+          <input type="file" id="import-json-input" accept="application/json" hidden />
+        </label>
+        <button type="button" id="reset-demo-btn" class="btn btn-danger">Reset Demo Data</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Triage summary">
+      <article class="stat-card">
+        <span class="stat-label">Critical / High</span>
+        <strong class="stat-value status-red" id="kpi-urgent">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Open Reports</span>
+        <strong class="stat-value" id="kpi-open">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">In Progress</span>
+        <strong class="stat-value status-amber" id="kpi-progress">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Resolved</span>
+        <strong class="stat-value status-green" id="kpi-resolved">0</strong>
+      </article>
+    </section>
+
+    <section class="filter-bar" aria-label="Issue filters">
+      <select id="filter-campus" class="select-input">
+        <option value="ALL">All Campuses</option>
+      </select>
+
+      <select id="filter-category" class="select-input">
+        <option value="ALL">All Departments / Categories</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Plumbing">Plumbing</option>
+        <option value="Infrastructure">Infrastructure</option>
+        <option value="Sanitation">Sanitation</option>
+        <option value="Safety">Safety</option>
+      </select>
+
+      <select id="filter-status" class="select-input">
+        <option value="ALL">All Statuses</option>
+        <option value="Reported">Reported</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </section>
+
+    <section class="table-wrap">
+      <table class="triage-table">
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Campus</th>
+            <th>Category</th>
+            <th>Urgency</th>
+            <th>Upvotes</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="triage-tbody"></tbody>
+      </table>
+    </section>
+
+    <template id="triage-row-template">
+      <tr>
+        <td>
+          <strong class="row-title"></strong>
+          <div class="row-desc"></div>
+        </td>
+        <td class="row-campus"></td>
+        <td class="row-category"></td>
+        <td class="row-urgency"></td>
+        <td class="row-upvotes"></td>
+        <td>
+          <select class="select-input row-status-select" aria-label="Change issue status">
+            <option value="Reported">Reported</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </td>
+      </tr>
+    </template>
+  </main>
+</body>
+</html>

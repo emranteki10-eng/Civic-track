@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Track — Interactive Campus Map</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+    defer
+  ></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ai.js" defer></script>
+  <script src="js/map.js" defer></script>
+</head>
+<body class="dark-theme map-page">
+  <header class="topbar">
+    <a href="index.html" class="brand">Civic<span>Track</span></a>
+
+    <div class="map-controls">
+      <label for="campus-select" class="sr-only">Select Campus</label>
+      <select id="campus-select" class="select-input">
+        <option value="">Loading campuses...</option>
+      </select>
+
+      <div class="filter-pills" role="group" aria-label="Filter issues by status">
+        <button type="button" class="pill active" data-status="ALL">All</button>
+        <button type="button" class="pill" data-status="Reported">Reported</button>
+        <button type="button" class="pill" data-status="In Progress">In Progress</button>
+        <button type="button" class="pill" data-status="Resolved">Resolved</button>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="map.html" class="active">Live Map</a>
+      <a href="admin.html">Admin Triage</a>
+    </nav>
+  </header>
+
+  <main class="map-workspace">
+    <div id="map" class="map-canvas" aria-label="Interactive campus issue map"></div>
+
+    <aside id="report-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>Report an Issue</h2>
+        <button type="button" id="close-drawer" class="icon-btn" aria-label="Close drawer">
+          ✕
+        </button>
+      </div>
+
+      <form id="issue-form" class="drawer-form">
+        <p class="hint">Click anywhere on the map to adjust pin coordinates.</p>
+
+        <div class="coord-row">
+          <label>
+            Latitude
+            <input type="number" step="any" id="issue-lat" name="lat" required readonly />
+          </label>
+          <label>
+            Longitude
+            <input type="number" step="any" id="issue-lng" name="lng" required readonly />
+          </label>
+        </div>
+
+        <label>
+          Issue Title
+          <input
+            type="text"
+            id="issue-title"
+            name="title"
+            placeholder="e.g., Broken streetlight near dorm block"
+            required
+          />
+        </label>
+
+        <label>
+          Description
+          <textarea
+            id="issue-description"
+            name="description"
+            rows="4"
+            placeholder="Describe what happened, exact spot, and safety impact..."
+            required
+          ></textarea>
+        </label>
+
+        <label>
+          Photo URL (Optional)
+          <input
+            type="url"
+            id="issue-image"
+            name="imageUrl"
+            placeholder="https://..."
+          />
+        </label>
+
+        <div class="ai-preview" aria-live="polite">
+          <span>AI Triage Preview:</span>
+          <strong id="ai-category-preview">Category: Pending</strong>
+          <strong id="ai-urgency-preview">Urgency: Pending</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Submit Issue</button>
+      </form>
+    </aside>
+  </main>
+
+  <dialog id="issue-modal" class="modal">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h3 id="modal-title">Issue Details</h3>
+        <button type="button" id="close-modal" class="icon-btn" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-description"></p>
+      <img id="modal-image" class="modal-image" alt="" hidden />
+      <div class="modal-footer">
+        <button type="button" id="upvote-btn" class="btn btn-secondary">
+          Me Too (<span id="modal-upvotes">0</span>)
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
